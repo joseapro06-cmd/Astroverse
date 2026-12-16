@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AstroVerse | Tu habitación. Tu universo.</title>
+
+<meta name="description" content="AstroVerse, un concepto de iluminación ambiental inspirado en el universo.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #050714;
+    color: white;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,7,20,0.92);
+    backdrop-filter: blur(15px);
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #25254a;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #49caff;
+    text-shadow: 0 0 20px #168cff;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #49caff;
+}
+
+.hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 20% 30%, #123a7855, transparent 55%),
+        radial-gradient(ellipse at 80% 60%, #7825b955, transparent 50%),
+        #050714;
+}
+
+.estrellas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.estrella {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: brillar 3s infinite alternate;
+}
+
+@keyframes brillar {
+    from { opacity: 0.15; }
+    to { opacity: 1; }
+}
+
+.planeta {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 25%, #64edff, #174aca 40%, #5912b9 70%, #11072d);
+    box-shadow: 0 0 55px #613dff88;
+    margin-bottom: 55px;
+    animation: flotar 5s ease-in-out infinite;
+}
+
+.planeta::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 55px;
+    border: 7px solid #8ccfff;
+    border-radius: 50%;
+    top: 45px;
+    left: -30px;
+    transform: rotate(-25deg);
+    box-shadow: 0 0 18px #804cff;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+.hero h1 {
+    position: relative;
+    font-size: clamp(36px, 7vw, 75px);
+    max-width: 1000px;
+    background: linear-gradient(90deg, #ffffff, #49caff, #b45cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    position: relative;
+    color: #c1c4db;
+    font-size: 19px;
+    margin: 25px 0 35px;
+}
+
+.boton {
+    display: inline-block;
+    position: relative;
+    padding: 16px 30px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #0879dc, #7631dc);
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #824dff88;
+}
+
+section.contenido {
+    padding: 80px 7%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.subtitulo {
+    color: #a9aec9;
+    margin-bottom: 35px;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 340px));
+    justify-content: center;
+    gap: 30px;
+}
+
+.producto {
+    background: #101329;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #343456;
+    transition: 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    border-color: #49caff;
+}
+
+.imagen-producto {
+    height: 240px;
+    border-radius: 15px;
+    background: radial-gradient(ellipse at 30% 20%, #245ae4, #43167a 45%, #080b20 90%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 95px;
+    margin-bottom: 25px;
+}
+
+.producto h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.producto p {
+    color: #b6bad3;
+    line-height: 1.7;
+}
+
+.precio {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: #49caff;
+    margin: 20px 0;
+}
+
+.aviso {
+    font-size: 13px;
+    color: #c3b4ed;
+    margin-top: 15px;
+}
+
+.carrito {
+    max-width: 500px;
+    margin: auto;
+    background: #101329;
+    border: 1px solid #343456;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.carrito p {
+    line-height: 1.9;
+}
+
+.carrito button {
+    margin-top: 20px;
+}
+
+footer {
+    background: #03040d;
+    text-align: center;
+    padding: 40px 20px;
+    color: #a9aec9;
+    border-top: 1px solid #25254a;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ASTROVERSE</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#carrito">Carrito (<span id="contador">0</span>)</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+
+    <div class="estrellas" id="estrellas" aria-hidden="true"></div>
+
+    <div class="planeta" aria-hidden="true"></div>
+
+    <h1>Tu habitación.<br>Tu universo.</h1>
+
+    <p>Descubre una nueva dimensión de iluminación.</p>
+
+    <a class="boton" href="#productos">Explorar AstroVerse</a>
+
+    <p class="aviso">Proyecto de demostración · Sin ventas reales</p>
+
+</section>
+
+<section class="contenido" id="productos">
+
+    <h2>Descubre nuestra colección</h2>
+
+    <p class="subtitulo">Iluminación inspirada en el universo.</p>
+
+    <div class="productos">
+
+        <article class="producto">
+
+            <div class="imagen-producto" aria-label="Ilustración conceptual de un astronauta">👨‍🚀</div>
+
+            <h3>AstroVerse Galaxy</h3>
+
+            <p>
+                Concepto de proyector ambiental LED
+                inspirado en las estrellas y las galaxias.
+            </p>
+
+            <span class="precio">24,99 €</span>
+
+            <button class="boton" onclick="agregar()">
+                Añadir al carrito de prueba
+            </button>
+
+            <p class="aviso">
+                Producto conceptual. Precio simulado.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="contenido" id="nosotros">
+
+    <h2>Más allá de la iluminación</h2>
+
+    <p class="subtitulo">
+        AstroVerse nace como un proyecto creativo
+        inspirado en el espacio, la tecnología
+        y la decoración ambiental.
+    </p>
+
+    <h3>Tu habitación. Tu universo.</h3>
+
+</section>
+
+<section class="contenido" id="carrito">
+
+    <h2>Tu carrito de demostración</h2>
+
+    <div class="carrito" aria-live="polite">
+
+        <p>Productos: <span id="cantidad">0</span></p>
+
+        <p>Total simulado: <strong id="total">0,00 €</strong></p>
+
+        <button class="boton" onclick="vaciar()">
+            Vaciar carrito
+        </button>
+
+        <p class="aviso">
+            No se realizan pedidos ni se aceptan pagos.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <h3>ASTROVERSE</h3>
+
+    <p>Tu habitación. Tu universo.</p>
+
+    <p>© 2026 AstroVerse</p>
+
+    <p>Proyecto educativo de demostración.</p>
+</footer>
+
+<script>
+
+let cantidad = 0;
+
+function actualizar() {
+    document.getElementById("contador").textContent = cantidad;
+    document.getElementById("cantidad").textContent = cantidad;
+
+    document.getElementById("total").textContent =
+        (cantidad * 24.99).toLocaleString("es-ES", {
+            style: "currency",
+            currency: "EUR"
+        });
+}
+
+function agregar() {
+    cantidad++;
+    actualizar();
+    document.getElementById("carrito").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function vaciar() {
+    cantidad = 0;
+    actualizar();
+}
+
+const cielo = document.getElementById("estrellas");
+
+for (let i = 0; i < 100; i++) {
+    const estrella = document.createElement("span");
+    estrella.className = "estrella";
+
+    estrella.style.left = Math.random() * 100 + "%";
+    estrella.style.top = Math.random() * 100 + "%";
+
+    const tamano = Math.random() * 2.5 + 1;
+
+    estrella.style.width = tamano + "px";
+    estrella.style.height = tamano + "px";
+    estrella.style.animationDelay = Math.random() * 3 + "s";
+
+    cielo.appendChild(estrella);
+}
+
+</script>
+
+</body>
+</html>

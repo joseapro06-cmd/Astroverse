@@ -7,9 +7,22 @@
 
 <title>AstroVerse | Tu habitación. Tu universo.</title>
 
-<meta name="description" content="AstroVerse, un concepto de iluminación ambiental inspirado en el universo.">
+<meta name="description" content="AstroVerse. Proyecto de iluminación ambiental inspirado en el universo.">
+
+<link rel="icon" type="image/png" href="favicon.png">
 
 <style>
+
+:root {
+    --fondo: #070914;
+    --panel: #101426;
+    --azul: #68d7ff;
+    --violeta: #a88bff;
+    --texto: #f5f7ff;
+    --gris: #a9b0c9;
+    --borde: #ffffff16;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -18,335 +31,1183 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 110px;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #050714;
-    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
 }
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 4px;
+}
+
+.contenedor {
+    width: min(1320px, calc(100% - 88px));
+    margin: auto;
+}
+
+/* BARRA SUPERIOR */
+
+.aviso-superior {
+    background: #101325;
+    border-bottom: 1px solid var(--borde);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #b7c1db;
+}
+
+.aviso-superior .contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 32px;
+    gap: 15px;
+}
+
+/* CABECERA */
 
 header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(5,7,20,0.92);
-    backdrop-filter: blur(15px);
-    padding: 20px 6%;
+    background: rgba(7, 9, 20, 0.94);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--borde);
+}
+
+.navegacion {
+    min-height: 80px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    border-bottom: 1px solid #25254a;
+    gap: 30px;
 }
 
 .logo {
-    font-size: 27px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    color: #49caff;
-    text-shadow: 0 0 20px #168cff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 23px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    border-radius: 9px;
+}
+
+.logo span {
+    color: var(--azul);
 }
 
 nav {
     display: flex;
-    gap: 20px;
     align-items: center;
-    flex-wrap: wrap;
+    gap: 32px;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
+    font-size: 14px;
+    color: #c1c6da;
     transition: 0.3s;
 }
 
 nav a:hover {
-    color: #49caff;
+    color: var(--azul);
 }
+
+.boton-carrito {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border: 1px solid #ffffff25;
+    background: transparent;
+    color: white;
+    border-radius: 8px;
+}
+
+.boton-carrito:hover {
+    border-color: var(--azul);
+}
+
+.contador {
+    background: #252e4d;
+    color: var(--azul);
+    padding: 2px 9px;
+    border-radius: 5px;
+}
+
+/* PORTADA PRINCIPAL */
 
 .hero {
     position: relative;
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px 20px;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 20% 30%, #123a7855, transparent 55%),
-        radial-gradient(ellipse at 80% 60%, #7825b955, transparent 50%),
-        #050714;
+        radial-gradient(
+            ellipse at 80% 40%,
+            #30205c,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 15% 50%,
+            #102742,
+            transparent 45%
+        ),
+        #070914;
 }
 
-.estrellas {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.estrella {
-    position: absolute;
-    background: white;
-    border-radius: 50%;
-    animation: brillar 3s infinite alternate;
-}
-
-@keyframes brillar {
-    from { opacity: 0.15; }
-    to { opacity: 1; }
-}
-
-.planeta {
+.hero-grid {
     position: relative;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background:
-        radial-gradient(circle at 30% 25%, #64edff, #174aca 40%, #5912b9 70%, #11072d);
-    box-shadow: 0 0 55px #613dff88;
-    margin-bottom: 55px;
-    animation: flotar 5s ease-in-out infinite;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+    gap: 60px;
+    min-height: 650px;
+    padding: 65px 0;
 }
 
-.planeta::after {
+.etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--azul);
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.etiqueta::before {
     content: "";
-    position: absolute;
-    width: 210px;
-    height: 55px;
-    border: 7px solid #8ccfff;
-    border-radius: 50%;
-    top: 45px;
-    left: -30px;
-    transform: rotate(-25deg);
-    box-shadow: 0 0 18px #804cff;
-}
-
-@keyframes flotar {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-14px); }
+    width: 25px;
+    height: 1px;
+    background: var(--azul);
 }
 
 .hero h1 {
-    position: relative;
-    font-size: clamp(36px, 7vw, 75px);
-    max-width: 1000px;
-    background: linear-gradient(90deg, #ffffff, #49caff, #b45cff);
+    font-size: clamp(44px, 5.2vw, 82px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    display: block;
+    background: linear-gradient(
+        100deg,
+        #68d7ff,
+        #b18aff
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
-.hero p {
-    position: relative;
-    color: #c1c4db;
-    font-size: 19px;
-    margin: 25px 0 35px;
+.descripcion {
+    font-size: 18px;
+    color: var(--gris);
+    max-width: 470px;
+    margin: 26px 0 32px;
+}
+
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
 }
 
 .boton {
-    display: inline-block;
-    position: relative;
-    padding: 16px 30px;
-    border-radius: 30px;
-    background: linear-gradient(90deg, #0879dc, #7631dc);
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 25px;
     border: none;
-    cursor: pointer;
+    border-radius: 8px;
+    background: linear-gradient(
+        110deg,
+        #68d7ff,
+        #a88bff
+    );
+    color: #090c19;
+    font-weight: bold;
     transition: 0.3s;
 }
 
 .boton:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 25px #824dff88;
+    box-shadow: 0 8px 30px #817cff55;
 }
 
-section.contenido {
-    padding: 80px 7%;
-    text-align: center;
-}
-
-h2 {
-    font-size: 35px;
-    margin-bottom: 20px;
-}
-
-.subtitulo {
-    color: #a9aec9;
-    margin-bottom: 35px;
-}
-
-.productos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 340px));
+.boton-secundario {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    gap: 30px;
-}
-
-.producto {
-    background: #101329;
-    padding: 25px;
-    border-radius: 20px;
-    border: 1px solid #343456;
+    padding: 14px 22px;
+    border: 1px solid #ffffff30;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
     transition: 0.3s;
 }
 
-.producto:hover {
-    transform: translateY(-5px);
-    border-color: #49caff;
+.boton-secundario:hover {
+    border-color: var(--azul);
+}
+
+.nota {
+    color: #959db7;
+    font-size: 12px;
+    margin-top: 24px;
+}
+
+/* PRESENTACIÓN VISUAL */
+
+.visual {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    border: 1px solid #aeb8ff25;
+    border-radius: 22px;
+    background: #10142b;
+    box-shadow: 0 30px 80px #00000066;
+}
+
+.visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.visual-etiqueta {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #080d20d9;
+    border: 1px solid #ffffff25;
+    border-radius: 6px;
+    padding: 8px 13px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.visual-pie {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    color: #c4cbe0;
+}
+
+/* CARACTERÍSTICAS */
+
+.caracteristicas {
+    background: #0b0e1b;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+}
+
+.caracteristicas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 26px 0;
+}
+
+.caracteristica {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+    padding: 0 30px;
+    border-left: 1px solid var(--borde);
+}
+
+.caracteristica:first-child {
+    border: none;
+    padding-left: 0;
+}
+
+.icono {
+    color: var(--azul);
+    font-size: 28px;
+}
+
+.caracteristica strong {
+    display: block;
+    font-size: 15px;
+}
+
+.caracteristica small {
+    display: block;
+    color: var(--gris);
+    font-size: 12px;
+}
+
+/* COLECCIÓN */
+
+.seccion {
+    padding: 90px 0;
+}
+
+.titulo-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.titulo-seccion > p {
+    max-width: 340px;
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* PRODUCTO */
+
+.producto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--borde);
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--panel);
 }
 
 .imagen-producto {
-    height: 240px;
-    border-radius: 15px;
-    background: radial-gradient(ellipse at 30% 20%, #245ae4, #43167a 45%, #080b20 90%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 95px;
-    margin-bottom: 25px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 450px;
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #37316a,
+            #101629 65%,
+            #0b1020
+        );
 }
 
-.producto h3 {
-    font-size: 24px;
+.imagen-producto svg {
+    width: 75%;
+    max-width: 380px;
+    filter: drop-shadow(0 20px 20px #0006);
+}
+
+.imagen-producto small {
+    position: absolute;
+    bottom: 18px;
+    left: 20px;
+    font-size: 11px;
+    color: var(--gris);
+}
+
+.info-producto {
+    padding: 50px;
+    align-self: center;
+}
+
+.categoria {
+    display: block;
+    color: var(--violeta);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
     margin-bottom: 15px;
 }
 
-.producto p {
-    color: #b6bad3;
-    line-height: 1.7;
+.info-producto h3 {
+    font-size: 39px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.info-producto > p {
+    color: var(--gris);
+    margin: 18px 0 24px;
+}
+
+.detalles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.detalles span {
+    border: 1px solid #ffffff20;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12px;
+    color: #d3d9ee;
 }
 
 .precio {
-    display: block;
-    font-size: 30px;
-    font-weight: bold;
-    color: #49caff;
-    margin: 20px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 22px;
 }
 
-.aviso {
+.precio strong {
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.precio small {
+    font-size: 12px;
+    color: var(--gris);
+}
+
+.info-producto .nota {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+/* SOBRE NOSOTROS */
+
+.nosotros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+    padding-bottom: 85px;
+}
+
+.nosotros p {
+    color: var(--gris);
+    margin-top: 20px;
+    max-width: 490px;
+}
+
+.frase {
+    border-left: 3px solid var(--violeta);
+    background: linear-gradient(
+        90deg,
+        #1b1634,
+        transparent
+    );
+    padding: 35px;
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.frase span {
+    color: var(--azul);
+}
+
+/* CARRITO LATERAL */
+
+dialog {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: min(440px, 100%);
+    max-width: 100%;
+    border: none;
+    border-left: 1px solid #ffffff25;
+    background: #101426;
+    color: white;
+    box-shadow: -20px 0 100px #0007;
+}
+
+dialog::backdrop {
+    background: #0009;
+    backdrop-filter: blur(5px);
+}
+
+.carrito-contenido {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 28px;
+}
+
+.carrito-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.carrito-cabecera h2 {
+    font-size: 25px;
+    letter-spacing: -0.5px;
+}
+
+.cerrar {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ffffff25;
+    background: transparent;
+    border-radius: 7px;
+    color: white;
+    font-size: 24px;
+}
+
+.articulo-carrito {
+    padding: 25px 0;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+}
+
+.articulo-carrito p {
     font-size: 13px;
-    color: #c3b4ed;
+    color: var(--gris);
+}
+
+.cantidad {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.cantidad button {
+    background: #202740;
+    color: white;
+    border: 1px solid #ffffff20;
+    border-radius: 6px;
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+}
+
+.resumen {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.resumen button {
+    width: 100%;
+}
+
+.resumen p {
+    font-size: 12px;
+    color: var(--gris);
     margin-top: 15px;
 }
 
-.carrito {
-    max-width: 500px;
-    margin: auto;
-    background: #101329;
-    border: 1px solid #343456;
-    border-radius: 20px;
-    padding: 30px;
+.vacio {
+    color: var(--gris);
 }
 
-.carrito p {
-    line-height: 1.9;
+[hidden] {
+    display: none !important;
 }
 
-.carrito button {
-    margin-top: 20px;
-}
+/* PIE DE PÁGINA */
 
 footer {
-    background: #03040d;
-    text-align: center;
-    padding: 40px 20px;
-    color: #a9aec9;
-    border-top: 1px solid #25254a;
-    line-height: 1.8;
+    background: #080b15;
+    border-top: 1px solid var(--borde);
+    padding: 35px 0;
 }
 
-@media (max-width: 600px) {
-    header {
-        justify-content: center;
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+footer p {
+    color: var(--gris);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.volver {
+    color: var(--azul);
+    font-size: 13px;
+}
+
+/* DISEÑO PARA TABLET */
+
+@media (max-width: 900px) {
+
+    .contenedor {
+        width: calc(100% - 48px);
+    }
+
+    .hero-grid {
+        gap: 30px;
+        min-height: 530px;
     }
 
     nav {
-        justify-content: center;
-        font-size: 14px;
+        gap: 18px;
     }
 
-    .hero {
-        min-height: 75vh;
+    .info-producto {
+        padding: 30px;
     }
+
+    .caracteristica {
+        padding: 0 15px;
+    }
+
+}
+
+/* DISEÑO PARA MÓVILES */
+
+@media (max-width: 680px) {
+
+    .contenedor {
+        width: calc(100% - 36px);
+    }
+
+    .aviso-superior .contenedor {
+        font-size: 9px;
+    }
+
+    .navegacion {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 0;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .logo img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .boton-carrito {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        border-top: 1px solid var(--borde);
+        padding-top: 10px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 45px 0 35px;
+    }
+
+    .hero h1 {
+        font-size: 47px;
+        letter-spacing: -2px;
+    }
+
+    .descripcion {
+        font-size: 16px;
+    }
+
+    .caracteristicas-grid {
+        grid-template-columns: 1fr;
+        padding: 8px 0;
+    }
+
+    .caracteristica,
+    .caracteristica:first-child {
+        border: none;
+        border-bottom: 1px solid var(--borde);
+        padding: 15px 0;
+    }
+
+    .caracteristica:last-child {
+        border: none;
+    }
+
+    .titulo-seccion {
+        display: block;
+    }
+
+    .titulo-seccion > p {
+        margin-top: 15px;
+    }
+
+    .producto,
+    .nosotros {
+        grid-template-columns: 1fr;
+    }
+
+    .imagen-producto {
+        min-height: 320px;
+    }
+
+    .info-producto {
+        padding: 28px;
+    }
+
+    .info-producto h3 {
+        font-size: 32px;
+    }
+
+    .seccion {
+        padding: 55px 0;
+    }
+
+    .nosotros {
+        gap: 30px;
+        padding-bottom: 50px;
+    }
+
+    .footer-grid {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
         transition: none !important;
-        scroll-behavior: auto !important;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">ASTROVERSE</div>
+<!-- ILUSTRACIÓN VECTORIAL DEL ASTRONAUTA -->
 
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#productos">Productos</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#carrito">Carrito (<span id="contador">0</span>)</a>
-    </nav>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0"
+     height="0"
+     aria-hidden="true"
+     style="position:absolute">
+
+<defs>
+
+    <linearGradient id="traje" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#ffffff"/>
+        <stop offset=".52" stop-color="#dce7f3"/>
+        <stop offset="1" stop-color="#7283a4"/>
+    </linearGradient>
+
+    <radialGradient id="visor">
+        <stop stop-color="#405876"/>
+        <stop offset=".5" stop-color="#14233e"/>
+        <stop offset="1" stop-color="#050a17"/>
+    </radialGradient>
+
+    <symbol id="astronauta" viewBox="0 0 380 390">
+
+        <ellipse cx="190" cy="363"
+                 rx="130" ry="15"
+                 fill="#02040c" opacity=".55"/>
+
+        <rect x="85" y="185"
+              width="65" height="115"
+              rx="30" fill="url(#traje)"/>
+
+        <rect x="230" y="185"
+              width="65" height="115"
+              rx="30" fill="url(#traje)"/>
+
+        <rect x="113" y="171"
+              width="154" height="147"
+              rx="53" fill="url(#traje)"/>
+
+        <rect x="100" y="275"
+              width="82" height="85"
+              rx="32" fill="url(#traje)"/>
+
+        <rect x="198" y="275"
+              width="82" height="85"
+              rx="32" fill="url(#traje)"/>
+
+        <rect x="156" y="224"
+              width="68" height="50"
+              rx="10" fill="#c3d0e0"
+              stroke="#ffffff"/>
+
+        <rect x="165" y="233"
+              width="50" height="18"
+              rx="4" fill="#31405e"/>
+
+        <circle cx="174" cy="260"
+                r="3" fill="#58dfff"/>
+
+        <circle cx="186" cy="260"
+                r="3" fill="#aa8cff"/>
+
+        <rect x="80" y="76"
+              width="34" height="76"
+              rx="15" fill="url(#traje)"/>
+
+        <rect x="266" y="76"
+              width="34" height="76"
+              rx="15" fill="url(#traje)"/>
+
+        <rect x="94" y="23"
+              width="192" height="177"
+              rx="83" fill="url(#traje)"
+              stroke="#e6edf9" stroke-width="3"/>
+
+        <rect x="109" y="45"
+              width="162" height="128"
+              rx="58" fill="url(#visor)"
+              stroke="#52647f" stroke-width="3"/>
+
+        <path d="M124 104 Q124 64 169 59 H212
+                 Q240 59 251 78 Q212 69 175 81
+                 Q143 89 124 104"
+              fill="#8ee9ff" opacity=".35"/>
+
+        <ellipse cx="190" cy="104"
+                 rx="27" ry="21"
+                 fill="#0c1428"
+                 stroke="#6e8aa7"/>
+
+        <circle cx="190" cy="104"
+                r="13" fill="#b3eaff"/>
+
+        <circle cx="190" cy="104"
+                r="8" fill="#e6f7ff"/>
+
+    </symbol>
+
+</defs>
+</svg>
+
+<!-- BARRA SUPERIOR -->
+
+<div class="aviso-superior">
+    <div class="contenedor">
+        <strong>ASTROVERSE / PROYECTO DE DISEÑO</strong>
+        <span>Demostración · Sin ventas reales</span>
+    </div>
+</div>
+
+<!-- CABECERA -->
+
+<header>
+
+    <div class="contenedor navegacion">
+
+        <a class="logo" href="#inicio">
+            <img src="favicon.png"
+                 alt="Logo de AstroVerse">
+            <div>ASTRO<span>VERSE</span></div>
+        </a>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Colección</a>
+            <a href="#nosotros">Nosotros</a>
+        </nav>
+
+        <button class="boton-carrito"
+                onclick="abrirCarrito()">
+
+            <svg width="20"
+                 height="20"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+
+                <path d="M5 8h14l2 13H3L5 8Z"/>
+                <path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+
+            </svg>
+
+            Carrito
+            <span class="contador" id="contador">0</span>
+
+        </button>
+
+    </div>
+
 </header>
 
-<main>
+<main id="inicio">
 
-<section class="hero" id="inicio">
+<!-- PORTADA -->
 
-    <div class="estrellas" id="estrellas" aria-hidden="true"></div>
+<section class="hero">
 
-    <div class="planeta" aria-hidden="true"></div>
+    <div class="contenedor hero-grid">
 
-    <h1>Tu habitación.<br>Tu universo.</h1>
+        <div>
 
-    <p>Descubre una nueva dimensión de iluminación.</p>
+            <div class="etiqueta">
+                Iluminación de otra dimensión
+            </div>
 
-    <a class="boton" href="#productos">Explorar AstroVerse</a>
+            <h1>
+                Tu habitación.
+                <span>Tu universo.</span>
+            </h1>
 
-    <p class="aviso">Proyecto de demostración · Sin ventas reales</p>
+            <p class="descripcion">
+                Una nueva forma de imaginar tu espacio.
+                Descubre AstroVerse Galaxy y lleva la
+                estética del cosmos a tu habitación.
+            </p>
+
+            <div class="botones">
+
+                <a class="boton" href="#productos">
+                    Explorar colección ↗
+                </a>
+
+                <a class="boton-secundario" href="#nosotros">
+                    Conoce AstroVerse
+                </a>
+
+            </div>
+
+            <p class="nota">
+                Concepto de iluminación LED · Proyecto educativo
+            </p>
+
+        </div>
+
+        <div class="visual">
+
+            <svg viewBox="0 0 660 570"
+                 role="img"
+                 aria-label="Ilustración conceptual de AstroVerse Galaxy">
+
+                <defs>
+
+                    <linearGradient id="espacio">
+                        <stop stop-color="#101b3d"/>
+                        <stop offset="1" stop-color="#281438"/>
+                    </linearGradient>
+
+                    <radialGradient id="luzAzul">
+                        <stop stop-color="#4ddfff" stop-opacity=".8"/>
+                        <stop offset=".4" stop-color="#2375ff" stop-opacity=".4"/>
+                        <stop offset="1" stop-color="#2375ff" stop-opacity="0"/>
+                    </radialGradient>
+
+                    <radialGradient id="luzVioleta">
+                        <stop stop-color="#c678ff" stop-opacity=".7"/>
+                        <stop offset="1" stop-color="#803dff" stop-opacity="0"/>
+                    </radialGradient>
+
+                    <pattern id="estrellas"
+                             width="137"
+                             height="111"
+                             patternUnits="userSpaceOnUse">
+
+                        <g fill="#d5edff">
+                            <circle cx="13" cy="15" r="1.3"/>
+                            <circle cx="64" cy="49" r=".7"/>
+                            <circle cx="112" cy="22" r="1"/>
+                            <circle cx="32" cy="89" r=".7"/>
+                            <circle cx="95" cy="94" r="1.4"/>
+                        </g>
+
+                    </pattern>
+
+                </defs>
+
+                <rect width="660" height="570"
+                      fill="url(#espacio)"/>
+
+                <ellipse cx="200" cy="100"
+                         rx="290" ry="235"
+                         fill="url(#luzAzul)"/>
+
+                <ellipse cx="500" cy="145"
+                         rx="290" ry="240"
+                         fill="url(#luzVioleta)"/>
+
+                <rect width="660" height="570"
+                      fill="url(#estrellas)" opacity=".7"/>
+
+                <rect y="420" width="660" height="150"
+                      fill="#0a0c1a" opacity=".65"/>
+
+                <use href="#astronauta"
+                     x="150" y="105"
+                     width="360" height="380"/>
+
+            </svg>
+
+            <div class="visual-etiqueta">
+                ✦ ASTROVERSE GALAXY / 01
+            </div>
+
+            <div class="visual-pie">
+                <span>Estética cósmica</span>
+                <span>Ilustración conceptual</span>
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
 
-<section class="contenido" id="productos">
+<!-- CARACTERÍSTICAS -->
 
-    <h2>Descubre nuestra colección</h2>
+<section class="caracteristicas">
 
-    <p class="subtitulo">Iluminación inspirada en el universo.</p>
+    <div class="contenedor caracteristicas-grid">
 
-    <div class="productos">
+        <div class="caracteristica">
+            <span class="icono">✦</span>
+            <div>
+                <strong>Inspiración espacial</strong>
+                <small>Una identidad visual propia</small>
+            </div>
+        </div>
+
+        <div class="caracteristica">
+            <span class="icono">◐</span>
+            <div>
+                <strong>Ambiente y color</strong>
+                <small>Conceptos de decoración LED</small>
+            </div>
+        </div>
+
+        <div class="caracteristica">
+            <span class="icono">◇</span>
+            <div>
+                <strong>Diseño futurista</strong>
+                <small>Una estética diferente</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTOS -->
+
+<section class="seccion" id="productos">
+
+    <div class="contenedor">
+
+        <div class="titulo-seccion">
+
+            <div>
+
+                <div class="etiqueta">
+                    01 / Nuestra colección
+                </div>
+
+                <h2>Descubre AstroVerse Galaxy.</h2>
+
+            </div>
+
+            <p>
+                Una propuesta de iluminación ambiental
+                inspirada en las nebulosas y las estrellas.
+            </p>
+
+        </div>
 
         <article class="producto">
 
-            <div class="imagen-producto" aria-label="Ilustración conceptual de un astronauta">👨‍🚀</div>
+            <div class="imagen-producto">
 
-            <h3>AstroVerse Galaxy</h3>
+                <svg viewBox="0 0 380 390"
+                     role="img"
+                     aria-label="Ilustración del concepto AstroVerse Galaxy">
 
-            <p>
-                Concepto de proyector ambiental LED
-                inspirado en las estrellas y las galaxias.
-            </p>
+                    <use href="#astronauta"/>
 
-            <span class="precio">24,99 €</span>
+                </svg>
 
-            <button class="boton" onclick="agregar()">
-                Añadir al carrito de prueba
-            </button>
+                <small>Representación artística del producto</small>
 
-            <p class="aviso">
-                Producto conceptual. Precio simulado.
-            </p>
+            </div>
+
+            <div class="info-producto">
+
+                <span class="categoria">
+                    Concepto de producto / 01
+                </span>
+
+                <h3>AstroVerse Galaxy</h3>
+
+                <p>
+                    Propuesta de iluminación decorativa con
+                    forma de astronauta, inspirada en los
+                    colores y las dimensiones del universo.
+                </p>
+
+                <div class="detalles">
+                    <span>Diseño espacial</span>
+                    <span>Concepto LED</span>
+                    <span>Iluminación ambiental</span>
+                </div>
+
+                <div class="precio">
+                    <strong>24,99 €</strong>
+                    <small>Precio orientativo</small>
+                </div>
+
+                <button class="boton"
+                        onclick="agregarProducto()">
+
+                    Añadir al carrito de prueba +
+
+                </button>
+
+                <p class="nota">
+                    Producto conceptual. Características y
+                    seguridad pendientes de verificar.
+                    Sin ventas reales.
+                </p>
+
+            </div>
 
         </article>
 
@@ -354,37 +1215,31 @@ footer {
 
 </section>
 
-<section class="contenido" id="nosotros">
+<!-- NOSOTROS -->
 
-    <h2>Más allá de la iluminación</h2>
+<section class="contenedor nosotros" id="nosotros">
 
-    <p class="subtitulo">
-        AstroVerse nace como un proyecto creativo
-        inspirado en el espacio, la tecnología
-        y la decoración ambiental.
-    </p>
+    <div>
 
-    <h3>Tu habitación. Tu universo.</h3>
+        <div class="etiqueta">
+            02 / Nuestra identidad
+        </div>
 
-</section>
+        <h2>Más allá de la iluminación.</h2>
 
-<section class="contenido" id="carrito">
-
-    <h2>Tu carrito de demostración</h2>
-
-    <div class="carrito" aria-live="polite">
-
-        <p>Productos: <span id="cantidad">0</span></p>
-
-        <p>Total simulado: <strong id="total">0,00 €</strong></p>
-
-        <button class="boton" onclick="vaciar()">
-            Vaciar carrito
-        </button>
-
-        <p class="aviso">
-            No se realizan pedidos ni se aceptan pagos.
+        <p>
+            AstroVerse es un proyecto creativo que une
+            tecnología, espacio y diseño. Exploramos cómo
+            el color y la luz pueden transformar la
+            experiencia de una habitación.
         </p>
+
+    </div>
+
+    <div class="frase">
+
+        El universo empieza
+        <span>en tu habitación.</span>
 
     </div>
 
@@ -392,61 +1247,205 @@ footer {
 
 </main>
 
+<!-- CARRITO -->
+
+<dialog id="carrito" aria-labelledby="titulo-carrito">
+
+    <div class="carrito-contenido">
+
+        <div class="carrito-cabecera">
+
+            <h2 id="titulo-carrito">Tu carrito de prueba</h2>
+
+            <button class="cerrar"
+                    aria-label="Cerrar carrito"
+                    onclick="cerrarCarrito()">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <p id="carrito-vacio" class="vacio">
+
+            Todavía no has añadido ningún producto.
+
+        </p>
+
+        <div class="articulo-carrito"
+             id="articulo"
+             hidden>
+
+            <strong>AstroVerse Galaxy</strong>
+
+            <p>Producto conceptual · 24,99 € por unidad</p>
+
+            <div class="cantidad">
+
+                <button onclick="restar()"
+                        aria-label="Quitar una unidad">−</button>
+
+                <strong id="cantidad">0</strong>
+
+                <button onclick="sumar()"
+                        aria-label="Añadir una unidad">+</button>
+
+            </div>
+
+        </div>
+
+        <div class="resumen">
+
+            <div class="total">
+
+                <span>Total simulado</span>
+
+                <strong id="total" aria-live="polite">
+                    0,00 €
+                </strong>
+
+            </div>
+
+            <button class="boton-secundario"
+                    onclick="vaciarCarrito()">
+
+                Vaciar carrito
+
+            </button>
+
+            <p>
+                Este carrito es una simulación.
+                No se realizan pedidos ni se aceptan pagos.
+            </p>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<!-- PIE DE PÁGINA -->
+
 <footer>
-    <h3>ASTROVERSE</h3>
 
-    <p>Tu habitación. Tu universo.</p>
+    <div class="contenedor footer-grid">
 
-    <p>© 2026 AstroVerse</p>
+        <div>
 
-    <p>Proyecto educativo de demostración.</p>
+            <a class="logo" href="#inicio">
+
+                <img src="favicon.png" alt="AstroVerse">
+
+                <div>ASTRO<span>VERSE</span></div>
+
+            </a>
+
+            <p>Tu habitación. Tu universo.</p>
+
+            <p>
+                © 2026 AstroVerse · Proyecto de demostración
+            </p>
+
+        </div>
+
+        <a class="volver" href="#inicio">
+            Volver arriba ↑
+        </a>
+
+    </div>
+
 </footer>
+
+<!-- JAVASCRIPT -->
 
 <script>
 
 let cantidad = 0;
 
-function actualizar() {
-    document.getElementById("contador").textContent = cantidad;
-    document.getElementById("cantidad").textContent = cantidad;
+const precioProducto = 24.99;
+
+const carrito = document.getElementById("carrito");
+
+function actualizarCarrito() {
+
+    document.getElementById("contador").textContent =
+        cantidad;
+
+    document.getElementById("cantidad").textContent =
+        cantidad;
 
     document.getElementById("total").textContent =
-        (cantidad * 24.99).toLocaleString("es-ES", {
+        (cantidad * precioProducto).toLocaleString("es-ES", {
             style: "currency",
             currency: "EUR"
         });
+
+    document.getElementById("articulo").hidden =
+        cantidad === 0;
+
+    document.getElementById("carrito-vacio").hidden =
+        cantidad !== 0;
+
 }
 
-function agregar() {
-    cantidad++;
-    actualizar();
-    document.getElementById("carrito").scrollIntoView({
-        behavior: "smooth"
-    });
+function abrirCarrito() {
+
+    if (!carrito.open) {
+        carrito.showModal();
+    }
+
 }
 
-function vaciar() {
+function cerrarCarrito() {
+
+    carrito.close();
+
+}
+
+function agregarProducto() {
+
+    cantidad = Math.min(99, cantidad + 1);
+
+    actualizarCarrito();
+
+    abrirCarrito();
+
+}
+
+function sumar() {
+
+    cantidad = Math.min(99, cantidad + 1);
+
+    actualizarCarrito();
+
+}
+
+function restar() {
+
+    cantidad = Math.max(0, cantidad - 1);
+
+    actualizarCarrito();
+
+}
+
+function vaciarCarrito() {
+
     cantidad = 0;
-    actualizar();
+
+    actualizarCarrito();
+
 }
 
-const cielo = document.getElementById("estrellas");
+carrito.addEventListener("click", function(evento) {
 
-for (let i = 0; i < 100; i++) {
-    const estrella = document.createElement("span");
-    estrella.className = "estrella";
+    if (evento.target === carrito) {
+        cerrarCarrito();
+    }
 
-    estrella.style.left = Math.random() * 100 + "%";
-    estrella.style.top = Math.random() * 100 + "%";
+});
 
-    const tamano = Math.random() * 2.5 + 1;
-
-    estrella.style.width = tamano + "px";
-    estrella.style.height = tamano + "px";
-    estrella.style.animationDelay = Math.random() * 3 + "s";
-
-    cielo.appendChild(estrella);
-}
+actualizarCarrito();
 
 </script>
 
